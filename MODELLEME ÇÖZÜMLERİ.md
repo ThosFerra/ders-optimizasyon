@@ -1,10 +1,10 @@
-${}ax + by=c{}$ bir doğsu denklemidir
-${}ax+by\leq 0{}$ doğrunun bir tarafında kalan noktalar kümesidir
+$ax + by=c$ bir doğsu denklemidir
+$ax+by\leq 0$ doğrunun bir tarafında kalan noktalar kümesidir
 
 örnek:
-${}2x+3y<6{}$;
-${}x=0\to y=2{}$
-${}y=0\to x=3{}$
+$2x+3y<6$;
+$x=0\to y=2$
+$y=0\to x=3$
 
 Eşitsizliği sağlayan noktalar doğrunun alt yarım düzleminde toplanır; aşağıdaki grafikte bu bölge taranmıştır.
 
@@ -42,10 +42,10 @@ Eşitsizliği sağlayan noktalar doğrunun alt yarım düzleminde toplanır; aş
 
 ## LİNEER OPTİMİZASYON PROBLEMLERİNİN GEOMETRİK YÖNTEMLE ÇÖZÜMÜ
 örnek
-amaç fonksiyonumuz ${}max\space3x+2y{}$ olsun
-${}2x+3y\leq 12\to x=6,\space y=4{}$ 
-${}2x+y\leq 8\to x=4,\space y=8{}$ 
-${}x,y\geq 0{}$ koşullarına göre bir grafik hazırladığımızda alttaki grafiği elde ederiz
+amaç fonksiyonumuz $max\space3x+2y$ olsun
+$2x+3y\leq 12\to x=6,\space y=4$
+$2x+y\leq 8\to x=4,\space y=8$
+$x,y\geq 0$ koşullarına göre bir grafik hazırladığımızda alttaki grafiği elde ederiz
 
 ```tikz
 %!tikz libraries=patterns
@@ -87,27 +87,29 @@ ${}x,y\geq 0{}$ koşullarına göre bir grafik hazırladığımızda alttaki gra
 ```
 
 Taralı bölge, bütün kısıtların **birlikte** sağlandığı uygun (feasible) bölgedir. Bu bölgenin köşe noktaları:
-${}(0,0),\ (4,0),\ (3,2),\ (0,4){}$
+$(0,0),\ (4,0),\ (3,2),\ (0,4)$
 
-| köşe noktası | ${}Z=3x+2y{}$ |
+| köşe noktası | $Z=3x+2y$ |
 | ------------- | --------------- |
-| ${}(0,0){}$   | ${}0{}$         |
-| ${}(4,0){}$   | ${}12{}$        |
-| ${}(3,2){}$   | ${}13{}$ ← en iyi |
-| ${}(0,4){}$   | ${}8{}$         |
+| $(0,0)$   | $0$         |
+| $(4,0)$   | $12$        |
+| $(3,2)$   | $13$ ← en iyi |
+| $(0,4)$   | $8$         |
 
-Amaç fonksiyonu ${}3x+2y{}$ doğrusu uygun bölgeye yalnızca ${}C(3,2){}$ noktasında teğet olduğundan en iyi çözüm:
+Amaç fonksiyonu $3x+2y$ doğrusu uygun bölgeye yalnızca $C(3,2)$ noktasında teğet olduğundan en iyi çözüm:
 
-${}x=3,\quad y=2,\quad Z_{max}=13{}$
+$x=3,\quad y=2,\quad Z_{max}=13$
 
 Bu ifadeyi adımsal olarak açıkladığımızda karşımıza şöyle adımlar çıkmaktadır
 1-Eşitsizlikler sisteminin (kısıtların) çözüm kümesini bul
 2-çözüm kümesinin köşe noktalarının koordinatlarını hesapla
 3-amaç fonksiyonunun köşe noktalardaki değerini hesapla
-4-Max veya min değere karşılık gelen nokta optimal çözümdür 
+4-Max veya min değere karşılık gelen nokta optimal çözümdür
 
 Örnek:
-$${}2x_{1}+2x_{2}<6\to x_{1}=3,\space x_{2}=3\\x_{1}+2x_{2}\geq 2\to x_{1}=2,\space x_{2}=1{}\\x_{1},x_{2}\geq 0$$
+
+$$
+2x_{1}+2x_{2}<6\to x_{1}=3,\space x_{2}=3\\x_{1}+2x_{2}\geq 2\to x_{1}=2,\space x_{2}=1{}\\x_{1},x_{2}\geq 0$$
 ```tikz
 %!tikz libraries=patterns
 %!tikz border=4pt
@@ -157,33 +159,36 @@ $${}2x_{1}+2x_{2}<6\to x_{1}=3,\space x_{2}=3\\x_{1}+2x_{2}\geq 2\to x_{1}=2,\sp
 
 İki eşitsizliğin **ortak (kesişim) bölgesi** taralı olarak gösterilmiştir:
 
-- **mavi alan** → ${}2x_{1}+2x_{2}<6{}$ yarım düzlemi
-- **kırmızı alan** → ${}x_{1}+2x_{2}\geq 2{}$ yarım düzlemi
-- **taralı alan** → ikisinin kesişimi, yani uygun bölge ${}D{}$
+- **mavi alan** → $2x_{1}+2x_{2}<6$ yarım düzlemi
+- **kırmızı alan** → $x_{1}+2x_{2}\geq 2$ yarım düzlemi
+- **taralı alan** → ikisinin kesişimi, yani uygun bölge $D$
 
-| köşe noktası | ${}2x_{1}+2x_{2}{}$ | ${}x_{1}+2x_{2}{}$ | ${}<6{}$ | ${}\geq2{}$ |
+| köşe noktası | $2x_{1}+2x_{2}$ | $x_{1}+2x_{2}$ | $<6$ | $\geq2$ |
 | ------------- | ----------------- | ---------------- | -------- | --------- |
-| ${}(0,1){}$   | ${}2{}$           | ${}2{}$          | ✓        | ✓         |
-| ${}(0,3){}$   | ${}6{}$           | ${}6{}$          | ✗ sınır  | ✓         |
-| ${}(3,0){}$   | ${}6{}$           | ${}3{}$          | ✗ sınır  | ✓         |
-| ${}(2,0){}$   | ${}4{}$           | ${}2{}$          | ✓        | ✓         |
+| $(0,1)$   | $2$           | $2$          | ✓        | ✓         |
+| $(0,3)$   | $6$           | $6$          | ✗ sınır  | ✓         |
+| $(3,0)$   | $6$           | $3$          | ✗ sınır  | ✓         |
+| $(2,0)$   | $4$           | $2$          | ✓        | ✓         |
 
 > [!note]
-> İlk eşitsizlik **kesin** (${}<{}$) olduğu için doğrusu kesikli çizildi. Bu yüzden ${}(0,3){}$ ve ${}(3,0){}$ noktaları çözüm kümesine **dahil değildir**; ${}(0,1){}$ ve ${}(2,0){}$ noktaları kümenin içindedir.
+> İlk eşitsizlik **kesin** ($<$) olduğu için doğrusu kesikli çizildi. Bu yüzden $(0,3)$ ve $(3,0)$ noktaları çözüm kümesine **dahil değildir**; $(0,1)$ ve $(2,0)$ noktaları kümenin içindedir.
 
 ## SINIRSIZ ÇÖZÜM
 amaç fonksiyoonunda en iy değeri veren sonsuz değer vardır. Bu çözüme **sınırsız çözüm** denir.
 Pratikte sınırsız çözümü olan bir doğrusal programlama problemi ile karşılaşmak imgansızdır karşılaşmanız durumunda formülasyon hatası yapmışsınızdır
 
 Örnek
-${}max\space Z=40x_{1}+50x_{2}{}$
-$${}4x_{1}+5x_{2}\leq 200\to x_{1}=50,\space x_{2}=40\\x_{2}\leq 25\\6x_{1}+x_{2}\leq 210 \to x_{1}=35,\space x_{2}=70\\x_{1},x_{2}\geq 0{}$$ 
+$max\space Z=40x_{1}+50x_{2}$
+$$
+4x_{1}+5x_{2}\leq 200\to x_{1}=50,\space x_{2}=40\\x_{2}\leq 25\\6x_{1}+x_{2}\leq 210 \to x_{1}=35,\space x_{2}=70\\x_{1},x_{2}\geq 0
+$$
+
 
 > [!warning] Bu örnekte iki yazım/durum problemi var
-> 1. **Kesişim değeri:** ${}6x_{1}+x_{2}\leq210{}$ yazıldığında $x_{2}$-ekseni kesişimi ${}210{}$ olur, notta ${}70{}$ yazıyor. Notun verisine uyan biçim ${}6x_{1}+3x_{2}\leq210 \Leftrightarrow 2x_{1}+x_{2}\leq70{}$'dir; grafikler bu biçimle çizilmiştir.
-> 2. **Sınırsızlık:** Bütün kısıtlar ${}\leq{}$ iken uygun bölge **sınırlıdır**, yani sınırsız çözüm oluşmaz. Aşağıda önce yazıldığı hâli, sonra gerçekten sınırsız olan hâli çizilmiştir.
+> 1. **Kesişim değeri:** $6x_{1}+x_{2}\leq210$ yazıldığında $x_{2}$-ekseni kesişimi $210$ olur, notta $70$ yazıyor. Notun verisine uyan biçim $6x_{1}+3x_{2}\leq210 \Leftrightarrow 2x_{1}+x_{2}\leq70$'dir; grafikler bu biçimle çizilmiştir.
+> 2. **Sınırsızlık:** Bütün kısıtlar $\leq$ iken uygun bölge **sınırlıdır**, yani sınırsız çözüm oluşmaz. Aşağıda önce yazıldığı hâli, sonra gerçekten sınırsız olan hâli çizilmiştir.
 
-### 1) Yazıldığı hâliyle (bütün kısıtlar ${}\leq{}$) — uygun bölge sınırlı
+### 1) Yazıldığı hâliyle (bütün kısıtlar $\leq$) — uygun bölge sınırlı
 
 ```tikz
 %!tikz libraries=patterns
@@ -224,19 +229,19 @@ $${}4x_{1}+5x_{2}\leq 200\to x_{1}=50,\space x_{2}=40\\x_{2}\leq 25\\6x_{1}+x_{2
 \end{tikzpicture}
 ```
 
-| köşe noktaları | ${}Z=40x_{1}+50x_{2}{}$ |
+| köşe noktaları | $Z=40x_{1}+50x_{2}$ |
 | -------------- | ----------------------- |
-| ${}(0,0){}$    | ${}0{}$                |
-| ${}(35,0){}$   | ${}1400{}$             |
-| ${}(25,20){}$  | ${}2000{}$ ← en iyi    |
-| ${}(18.75,25){}$ | ${}2000{}$ ← en iyi  |
-| ${}(0,25){}$   | ${}1250{}$             |
+| $(0,0)$    | $0$                |
+| $(35,0)$   | $1400$             |
+| $(25,20)$  | $2000$ ← en iyi    |
+| $(18.75,25)$ | $2000$ ← en iyi  |
+| $(0,25)$   | $1250$             |
 
-Dikkat: ${}Z=40x_{1}+50x_{2}=10\,(4x_{1}+5x_{2}){}$ olduğundan **amaç doğrusu** ${}4x_{1}+5x_{2}=200{}$ kısıt doğrusuyla **çakışır**. Bu yüzden tek bir köşe noktası değil, ${}(25,20){}$ ile ${}(18.75,25){}$ arasındaki **kenarın tamamı** en iyidir (çoklu optimal çözüm → 2. özellik).
+Dikkat: $Z=40x_{1}+50x_{2}=10\,(4x_{1}+5x_{2})$ olduğundan **amaç doğrusu** $4x_{1}+5x_{2}=200$ kısıt doğrusuyla **çakışır**. Bu yüzden tek bir köşe noktası değil, $(25,20)$ ile $(18.75,25)$ arasındaki **kenarın tamamı** en iyidir (çoklu optimal çözüm → 2. özellik).
 
-### 2) Sınırsız çözümün oluştuğu hâl (kısıtlar ${}\geq{}$ olunca)
+### 2) Sınırsız çözümün oluştuğu hâl (kısıtlar $\geq$ olunca)
 
-Kısıtların yönü ${}\leq{}$ yerine ${}\geq{}$ olursa bölge sağa doğru **sınırsız** uzar ve $Z$ istenildiği kadar büyük yapılabilir:
+Kısıtların yönü $\leq$ yerine $\geq$ olursa bölge sağa doğru **sınırsız** uzar ve $Z$ istenildiği kadar büyük yapılabilir:
 
 ```tikz
 %!tikz libraries=patterns
@@ -273,15 +278,15 @@ Kısıtların yönü ${}\leq{}$ yerine ${}\geq{}$ olursa bölge sağa doğru **s
 \end{tikzpicture}
 ```
 
-| sonlu köşe noktaları | ${}Z=40x_{1}+50x_{2}{}$ |
+| sonlu köşe noktaları | $Z=40x_{1}+50x_{2}$ |
 | ------------------- | ----------------------- |
-| ${}(25,20){}$       | ${}2000{}$             |
-| ${}(22.5,25){}$     | ${}2150{}$             |
-| ${}(50,0){}$        | ${}2000{}$             |
+| $(25,20)$       | $2000$             |
+| $(22.5,25)$     | $2150$             |
+| $(50,0)$        | $2000$             |
 
-Bu tablo bir "en iyi" değer göstermek için değildir: bölge sınırsız olduğu için ${}Z{}$'nin **maksimumu yoktur**.
+Bu tablo bir "en iyi" değer göstermek için değildir: bölge sınırsız olduğu için $Z$'nin **maksimumu yoktur**.
 
-Bölge $x_{1}$ ekseninde ${}(50,0){}$ noktasından sonra da devam eder; $x_{1}\to\infty$ iken ${}Z=40x_{1}+50x_{2}\to+\infty{}$ olur. Bu yüzden:
+Bölge $x_{1}$ ekseninde $(50,0)$ noktasından sonra da devam eder; $x_{1}\to\infty$ iken $Z=40x_{1}+50x_{2}\to+\infty$ olur. Bu yüzden:
 
 - **hiçbir uç nokta en iyi çözüm değildir** (3. özellik),
 - sınırsız çözüm "en iyi çözüm" olarak adlandırılmaz (4. özellik).
@@ -293,8 +298,12 @@ Bölge $x_{1}$ ekseninde ${}(50,0){}$ noktasından sonra da devam eder; $x_{1}\t
 3)amaç fonksiyonu istenildiği kadar büyük yapılabildiği durum farklıdır. Bu durumda hiçbir uç nokta en iyi değildir
 4)sınırsız çözümler en iyi olarak adlandırılmazlar. Çünkü en iyi çözüm Z'nin sonlu değeri olduğunda bulunabilir
 örnek:
-${}min\space Z=150x_{1}+200x_{2}{}$ 
-$${}30x_{1}+50x_{2}\geq 320\to x_{1}=\frac{32}{3},\space x_{2}=\frac{32}{5}\\x_{1}+2x_{2}\leq 12\to x_{1}=12,\space x_{2}=6\\x_{1},x_{2}\geq 0{}$$ 
+$min\space Z=150x_{1}+200x_{2}$
+
+$$
+30x_{1}+50x_{2}\geq 320\to x_{1}=\frac{32}{3},\space x_{2}=\frac{32}{5}\\x_{1}+2x_{2}\leq 12\to x_{1}=12,\space x_{2}=6\\x_{1},x_{2}\geq 0
+$$
+
 ```tikz
 %!tikz libraries=patterns
 %!tikz border=4pt
@@ -334,14 +343,14 @@ $${}30x_{1}+50x_{2}\geq 320\to x_{1}=\frac{32}{3},\space x_{2}=\frac{32}{5}\\x_{
 \end{tikzpicture}
 ```
 
-${}30x_{1}+50x_{2}\geq320 \Leftrightarrow 3x_{1}+5x_{2}\geq32{}$ ve ${}x_{1}+2x_{2}\leq12{}$ kısıtlarının ortak bölgesi, ${}x_{1}{}$ ekseninde ${}\left(\frac{32}{3},0\right){}$ ile ${}(12,0){}$ arasında kalan **üçgendir**. Dikkat: ${}x_{2}{}$ ekseninde ${}x_{2}\geq\frac{32}{5}=6{,}4{}$ ile ${}x_{2}\leq6{}$ çeliştiği için bölge $x_{2}$ eksenine hiç değmez.
+$30x_{1}+50x_{2}\geq320 \Leftrightarrow 3x_{1}+5x_{2}\geq32$ ve $x_{1}+2x_{2}\leq12$ kısıtlarının ortak bölgesi, $x_{1}$ ekseninde $\left(\frac{32}{3},0\right)$ ile $(12,0)$ arasında kalan **üçgendir**. Dikkat: $x_{2}$ ekseninde $x_{2}\geq\frac{32}{5}=6{,}4$ ile $x_{2}\leq6$ çeliştiği için bölge $x_{2}$ eksenine hiç değmez.
 
-| köşe noktası | ${}Z=150x_{1}+200x_{2}{}$ |
+| köşe noktası | $Z=150x_{1}+200x_{2}$ |
 | ------------ | ------------------------ |
-| ${}\left(\frac{32}{3},0\right){}$ | ${}1600{}$ |
-| ${}(12,0){}$ | ${}1800{}$ |
-| ${}(4,4){}$ | ${}1400{}$ ← **en iyi (min)** |
+| $\left(\frac{32}{3},0\right)$ | $1600$ |
+| $(12,0)$ | $1800$ |
+| $(4,4)$ | $1400$ ← **en iyi (min)** |
 
-Amaç doğrusu ${}150x_{1}+200x_{2}=1400{}$ uygun bölgeye yalnızca ${}(4,4){}$ noktasında teğet olduğundan:
+Amaç doğrusu $150x_{1}+200x_{2}=1400$ uygun bölgeye yalnızca $(4,4)$ noktasında teğet olduğundan:
 
-${}x_{1}=4,\quad x_{2}=4,\quad Z_{min}=1400{}$
+$x_{1}=4,\quad x_{2}=4,\quad Z_{min}=1400$
